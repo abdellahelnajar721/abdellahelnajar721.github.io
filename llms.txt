@@ -7,7 +7,6 @@
 - Wuzzuf: https://wuzzuf.net/me/abdellah-elnajar-57559da07b
 - Facebook: https://www.facebook.com/abdellahelnajar
 - Instagram: https://www.instagram.com/abdellahelnajar/
-- TikTok: https://www.tiktok.com/@abdellahelnajar
 - Telegram: https://t.me/abdellahelnajar
 
 ## Experience
@@ -29,3 +28,9 @@
 - FutureContentAI: Electron, React, TypeScript, Vite, Tailwind CSS. In development.
 - FCS Offline Compatibility Assistant: offline Arabic compatibility assistant. Concept.
 - PROMETHEUS: independent general intelligence architecture research. Research direction.
+
+
+## More
+- Arabic version: https://abdellahelnajar.dpdns.org/ar/
+- PROMETHEUS research: https://abdellahelnajar.dpdns.org/research/
+- Press kit: https://abdellahelnajar.dpdns.org/press-kit/
