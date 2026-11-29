@@ -74,3 +74,5 @@ h3 { margin:0; color:var(--head); font-size:19px; }
 .rtl .hero{text-align:center}
 .rtl{font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif}
 .lang{border:1px solid var(--line);border-radius:6px;padding:1px 9px;color:var(--head)!important}
+
+@media (max-width:640px){.nav-in{height:auto;min-height:60px;padding:10px 0}}
