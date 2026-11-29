@@ -457,7 +457,7 @@
   }, true);
 
   var mode = d.getElementById("mode");
-  if (mode) mode.addEventListener("click", function () { track("guide_theme_toggle"); react("hop", 600); nudge(L.theme, "theme"); });
+  if (mode) mode.addEventListener("click", function () { track("guide_theme_toggle"); });
   var ll0 = langLink();
   if (ll0) ll0.addEventListener("click", function () { track("guide_lang_switch", { from: AR ? "ar" : "en" }); });
 
@@ -482,6 +482,139 @@
     walkTo(h[0] + off, h[1]);
     if (Math.random() < 0.4) setTimeout(function () { if (!pointing && !isOpen()) wave(); }, 1800);
   }, 15000);
+
+  /* ---------- tiny tour-guide lines: react to taps, no buttons, no menu ---------- */
+  var TIPS = AR ? {
+    home: "الرئيسية. نقطة البداية، زي أول طبق في الوليمة 🏠",
+    about: "نبذة سريعة. مين صاحب الموقع من غير رغي كتير 😄",
+    experience: "الخبرات. الشغل الحقيقي، من غير مبالغة.",
+    projects: "المشاريع. خاصة وتحت التطوير، فهتشوف الفكرة بس 🤫",
+    contact: "التواصل. هنا تقول أهلاً، وهو بيرد غالباً 😉",
+    skills: "المهارات. اللي بيعرفه فعلاً، من غير شهادات مفبركة 💪",
+    marketing: "التسويق والاستراتيجية. نصف المخ التاني 📈",
+    research: "الأبحاث. اتجاهات لسه بتتطبخ على نار هادية 🔬",
+    prometheus: "بروميثيوس. اتجاه بحثي، لسه فكرة في مرحلة التطوير.",
+    sovereign: "الذكاء الاصطناعي السيادي. اتجاه بحثي، لسه ما خلصش.",
+    articles: "المقالات. العنوان ورابط للأصل، بدون لف ودوران 📰",
+    press: "ملف الصحافة. المعلومات الجاهزة للي عايز يكتب عنه.",
+    lang: "تغيير اللغة. إنجليزي أو عربي، ذوقك 🌍",
+    theme: "الوضع الداكن والفاتح. الاتنين شيك 🌗",
+    mail: "إيميل التواصل. هيفتح تطبيق البريد عندك ✉️",
+    wa: "واتساب. أسرع طريق للرد 💬",
+    tg: "تيليجرام. رسالة مباشرة 📨",
+    linkedin: "لينكدإن. الصفحة المهنية، بتفتح في صفحة جديدة.",
+    instagram: "إنستجرام. الجانب الأخف من الصورة 📸",
+    facebook: "فيسبوك. صفحته الشخصية.",
+    upwork: "أب وورك. بروفايل العمل الحر.",
+    freelancer: "فريلانسر. بروفايل تاني للعمل الحر.",
+    guru: "جورو. بروفايل منصة العمل الحر.",
+    khamsat: "خمسات. بروفايل الخدمات بالعربي.",
+    wuzzuf: "وظّف. البروفايل الوظيفي.",
+    ext: "رابط خارجي. هيفتحلك في مكان تاني 🚀",
+    btn: "ضغطة حلوة 👌",
+    card: "كارت. كمّل قراية، الحاجة حلوة.",
+    nav: "رايح فين؟ الوجهة جاية دلوقتي 🧭"
+  } : {
+    home: "Home. The starting line, like the first bite of dinner 🏠",
+    about: "The short intro. Who is behind this site, no long speeches 😄",
+    experience: "Experience. The real work, no inflation.",
+    projects: "Projects. Private and in development, so you only see the idea 🤫",
+    contact: "Contact. Say hi here. He usually answers 😉",
+    skills: "Skills. What he actually knows, no fake certificates 💪",
+    marketing: "Marketing and strategy. The other half of the brain 📈",
+    research: "Research. Directions still simmering on low heat 🔬",
+    prometheus: "PROMETHEUS. A research direction, still in development.",
+    sovereign: "Sovereign AI. A research direction, not finished yet.",
+    articles: "Articles. A title and a link to the original, no detours 📰",
+    press: "Press kit. Ready facts for anyone who wants to write about him.",
+    lang: "Language switch. English or Arabic, your call 🌍",
+    theme: "Dark or light. Both look sharp 🌗",
+    mail: "Contact email. This opens your mail app ✉️",
+    wa: "WhatsApp. The fastest way to get a reply 💬",
+    tg: "Telegram. A direct message 📨",
+    linkedin: "LinkedIn. The professional profile, opens in a new tab.",
+    instagram: "Instagram. The lighter side of the picture 📸",
+    facebook: "Facebook. His personal page.",
+    upwork: "Upwork. The freelance profile.",
+    freelancer: "Freelancer. Another freelance profile.",
+    guru: "Guru. A freelance platform profile.",
+    khamsat: "Khamsat. The Arabic services profile.",
+    wuzzuf: "Wuzzuf. The job profile.",
+    ext: "An outside link. It takes you somewhere else 🚀",
+    btn: "Nice tap 👌",
+    card: "A card. Keep reading, it gets good.",
+    nav: "Where to? The destination is loading 🧭"
+  };
+  var tipEl = el("div", "sg-tip"); tipEl.setAttribute("role", "status"); tipEl.setAttribute("aria-live", "polite"); tipEl.hidden = true;
+  d.body.appendChild(tipEl);
+  var tipT, tipLast = "", tipAt = 0;
+  (function () {
+    var s = d.createElement("style");
+    s.textContent = ".sg-tip{position:fixed;z-index:2147482000;max-width:min(62vw,210px);padding:5px 10px;border:1px solid var(--line,#2a323a);border-radius:12px;background:var(--bg,#0a0c0e);color:var(--head,#f4f0e8);font:12px/1.35 var(--sans,system-ui,sans-serif);pointer-events:none;opacity:0;transition:opacity .25s;box-shadow:0 6px 18px rgba(0,0,0,.28)}.sg-tip[hidden]{display:none}.sg-tip.on{opacity:.96}@media print{.sg-tip{display:none}}";
+    d.head.appendChild(s);
+  })();
+  function placeTip() {
+    var k = H / VBH, top0 = pos.y - H * (FOOT_Y + 3 - VBY) / VBH, headY = top0 + (0 - VBY) * k, cx = pos.x, bw = tipEl.offsetWidth, bh = tipEl.offsetHeight;
+    var x = AR ? Math.max(8, Math.min(vw() - bw - 8, cx - 20)) : Math.max(8, Math.min(vw() - bw - 8, cx - bw + 20));
+    var y = headY - bh - 6; if (y < 8) y = top0 + H * 0.97 + 6;
+    tipEl.style.left = Math.round(x) + "px"; tipEl.style.top = Math.round(Math.max(8, Math.min(vh() - bh - 8, y))) + "px";
+  }
+  function tip(key, how) {
+    var txt = TIPS[key]; if (!txt || pointing || !bub.hidden) return;
+    if (key === tipLast && Date.now() - tipAt < 700) return;
+    tipLast = key; tipAt = Date.now(); clearTimeout(tipT);
+    tipEl.textContent = txt; tipEl.hidden = false; tipEl.classList.remove("on"); placeTip();
+    requestAnimationFrame(function () { tipEl.classList.add("on"); });
+    react("hop", 600);
+    tipT = setTimeout(function () { tipEl.classList.remove("on"); setTimeout(function () { tipEl.hidden = true; }, 300); }, Math.min(3600, 1800 + txt.length * 30));
+    track("guide_tip", { key: key, how: how || "click", lang: AR ? "ar" : "en" });
+  }
+  function norm(p) { p = p.replace(/^\/ar(?=\/|$)/, ""); return p === "" ? "/" : p; }
+  function keyFor(n) {
+    if (n.id === "mode" || (n.closest && n.closest("#mode"))) return "theme";
+    var a = n.closest ? n.closest("a[href]") : null;
+    if (a) {
+      if (a.classList.contains("lang") || a.classList.contains("lang-m")) return "lang";
+      var h = a.getAttribute("href") || "";
+      if (/^mailto:/i.test(h)) return "mail";
+      var u; try { u = new URL(a.href, location.href); } catch (e) { return "btn"; }
+      if (u.origin !== location.origin) {
+        var H2 = u.hostname.replace(/^www\./, "");
+        if (H2 === "wa.me") return "wa"; if (H2 === "t.me") return "tg";
+        var m = /(linkedin|instagram|facebook|upwork|freelancer|guru|khamsat|wuzzuf)\./.exec(H2 + ".");
+        return m ? m[1] : "ext";
+      }
+      var path = norm(u.pathname), hash = u.hash.replace("#", "");
+      if (hash && (path === norm(location.pathname) || path === "/")) { if (TIPS[hash]) return hash; }
+      if (path === "/") return "home";
+      if (path.indexOf("/skills") === 0) return "skills";
+      if (path.indexOf("/marketing") === 0) return "marketing";
+      if (path.indexOf("/research/prometheus") === 0) return "prometheus";
+      if (path.indexOf("/research/sovereign") === 0) return "sovereign";
+      if (path.indexOf("/research") === 0) return "research";
+      if (path.indexOf("/articles") === 0) return "articles";
+      if (path.indexOf("/press") === 0) return "press";
+      return "nav";
+    }
+    if (n.closest && n.closest("button,summary,[role=button]")) return "btn";
+    if (n.closest && n.closest(".card,[class*=card]")) return "card";
+    return "";
+  }
+  d.addEventListener("click", function (e) {
+    var t = e.target; if (!t || !t.closest || root.contains(t) || bub.contains(t) || tipEl.contains(t)) return;
+    var k = keyFor(t); if (!k) return;
+    if (pointing) release(false);
+    var a = t.closest("a[href]"), leaves = false;
+    if (a && !a.target && !/^(mailto|tel):/i.test(a.getAttribute("href") || "")) {
+      try { var u2 = new URL(a.href, location.href); leaves = u2.origin === location.origin && (u2.pathname !== location.pathname) ; } catch (x) {}
+    }
+    if (leaves) { try { sessionStorage.setItem("guide_arrive", k); } catch (x) {} tip(k, "click"); }
+    else tip(k, "click");
+  }, true);
+  try {
+    var arr = sessionStorage.getItem("guide_arrive");
+    if (arr) { sessionStorage.removeItem("guide_arrive"); setTimeout(function () { tip(arr, "arrive"); }, 1900); }
+  } catch (x) {}
 
   /* one self-started recommendation per visit: show where the language switch is */
   function suggestLang() {
