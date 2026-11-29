@@ -513,6 +513,7 @@
     ext: "لينك خارجي، رحلة قصيرة وراجع 🚀",
     btn: "ضغطة حلوة 👌",
     card: "كارت حلو، كمّل قراية 😄",
+    postlink: "بيفتحلك البوست الأصلي في تاب جديد 📰",
     nav: "يلا بينا! 🧭"
   } : {
     home: "Home! Back to where it all starts 🏠",
@@ -543,6 +544,7 @@
     ext: "An outside link, a quick trip and back 🚀",
     btn: "Nice tap 👌",
     card: "Nice card, keep reading 😄",
+    postlink: "Opens the original post in a new tab 📰",
     nav: "Off we go! 🧭"
   };
   var tipEl = el("div", "sg-tip"); tipEl.setAttribute("role", "status"); tipEl.setAttribute("aria-live", "polite"); tipEl.hidden = true;
@@ -559,16 +561,37 @@
     var y = headY - bh - 6; if (y < 8) y = top0 + H * 0.97 + 6;
     tipEl.style.left = Math.round(x) + "px"; tipEl.style.top = Math.round(Math.max(8, Math.min(vh() - bh - 8, y))) + "px";
   }
-  function tip(key, how) {
-    var txt = TIPS[key]; if (!txt || pointing || !bub.hidden) return;
-    if (key === tipLast && Date.now() - tipAt < 700) return;
-    tipLast = key; tipAt = Date.now(); clearTimeout(tipT);
+  function tip(key, how, raw) {
+    var txt = raw || TIPS[key]; if (!txt || pointing || !bub.hidden) return;
+    if (key + (raw || "") === tipLast && Date.now() - tipAt < 700) return;
+    tipLast = key + (raw || ""); tipAt = Date.now(); clearTimeout(tipT);
     tipEl.textContent = txt; tipEl.hidden = false; tipEl.classList.remove("on"); placeTip();
     requestAnimationFrame(function () { tipEl.classList.add("on"); });
     react("hop", 600);
-    tipT = setTimeout(function () { tipEl.classList.remove("on"); setTimeout(function () { tipEl.hidden = true; }, 300); }, Math.min(3600, 1800 + txt.length * 30));
-    track("guide_tip", { key: key, how: how || "click", lang: AR ? "ar" : "en" });
+    tipT = setTimeout(function () { tipEl.classList.remove("on"); setTimeout(function () { tipEl.hidden = true; }, 300); }, Math.min(5200, 1800 + txt.length * 40));
+    track("guide_tip", { key: raw ? "dyn" : key, how: how || "click", lang: AR ? "ar" : "en" });
   }
+  var LEAD = AR ? ["جوّه الكارت: ", "بصّة سريعة: ", "ملخصها: "] : ["Peek inside: ", "Quick look: ", "In here: "];
+  var leadI = 0;
+  function clean(t) { return (t || "").replace(/\s+/g, " ").trim(); }
+  function trunc(t, n) { t = clean(t); if (t.length <= n) return t; var c = t.slice(0, n), i = c.lastIndexOf(" "); return (i > n * 0.6 ? c.slice(0, i) : c).replace(/[\s,.:;\u060C-]+$/, "") + "…"; }
+  function firstSentence(t) { t = clean(t); var m = /^(.+?[.!?\u061F])(\s|$)/.exec(t); return m ? m[1] : t; }
+  function cardLine(card) {
+    var h = card.querySelector("h1,h2,h3,h4"), title = h ? clean(h.textContent) : "";
+    var ps = card.querySelectorAll("p"), body = "";
+    for (var i = 0; i < ps.length; i++) {
+      var c = ps[i].className || "";
+      if (/stack|status|note/.test(c) || ps[i].querySelector("a")) continue;
+      body = clean(ps[i].textContent); if (body) break;
+    }
+    var lead = LEAD[leadI++ % LEAD.length];
+    if (!title && !body) return "";
+    if (card.parentNode && card.closest("main") && !body) return (AR ? "بوست مكتوب: " : "A post: ") + "\u00AB" + trunc(title, 70) + "\u00BB 📰";
+    var t = title ? trunc(title, 40) : "", b = body ? trunc(firstSentence(body), title ? 65 : 90) : "";
+    return lead + (t && b ? t + " — " + b : t || b);
+  }
+  function labelOf(n) { return trunc(n.getAttribute("aria-label") || n.textContent, 40); }
+  var dynLine = "";
   function norm(p) { p = p.replace(/^\/ar(?=\/|$)/, ""); return p === "" ? "/" : p; }
   function keyFor(n) {
     if (n.id === "mode" || (n.closest && n.closest("#mode"))) return "theme";
@@ -579,10 +602,11 @@
       if (/^mailto:/i.test(h)) return "mail";
       var u; try { u = new URL(a.href, location.href); } catch (e) { return "btn"; }
       if (u.origin !== location.origin) {
+        if (a.closest(".card")) return "postlink";
         var H2 = u.hostname.replace(/^www\./, "");
         if (H2 === "wa.me") return "wa"; if (H2 === "t.me") return "tg";
         var m = /(linkedin|instagram|facebook|upwork|freelancer|guru|khamsat|wuzzuf)\./.exec(H2 + ".");
-        return m ? m[1] : "ext";
+        if (m) return m[1]; var lb = labelOf(a); if (lb) { dynLine = AR ? "\u00AB" + lb + "\u00BB، رحلة قصيرة وراجع 🚀" : "\u201C" + lb + "\u201D, a quick trip out and back 🚀"; return "dyn"; } return "ext";
       }
       var path = norm(u.pathname), hash = u.hash.replace("#", "");
       if (hash && (path === norm(location.pathname) || path === "/")) { if (TIPS[hash]) return hash; }
@@ -594,10 +618,18 @@
       if (path.indexOf("/research") === 0) return "research";
       if (path.indexOf("/articles") === 0) return "articles";
       if (path.indexOf("/press") === 0) return "press";
+      var lb2 = labelOf(a); if (lb2) { dynLine = AR ? "\u00AB" + lb2 + "\u00BB، يلا بينا! 🧭" : "\u201C" + lb2 + "\u201D, off we go! 🧭"; return "dyn"; }
       return "nav";
     }
-    if (n.closest && n.closest("button,summary,[role=button]")) return "btn";
-    if (n.closest && n.closest(".card,[class*=card]")) return "card";
+    if (n.closest && n.closest("button,summary,[role=button]")) {
+      var bt = n.closest("button,summary,[role=button]"), bl = labelOf(bt);
+      if (bl && bl.length > 1) { dynLine = AR ? "\u00AB" + bl + "\u00BB، اختيار حلو 👌" : "\u201C" + bl + "\u201D, good pick 👌"; return "dyn"; }
+      return "btn";
+    }
+    var chip = n.closest && n.closest(".chips li");
+    if (chip) { dynLine = AR ? "\u00AB" + trunc(chip.textContent, 40) + "\u00BB، من شنطة العدة 🧰" : "\u201C" + trunc(chip.textContent, 40) + "\u201D, from the toolbox 🧰"; return "dyn"; }
+    var cd = n.closest && n.closest(".card");
+    if (cd) { var cl = cardLine(cd); if (cl) { dynLine = cl; return "dyn"; } return "card"; }
     return "";
   }
   d.addEventListener("click", function (e) {
@@ -608,12 +640,13 @@
     if (a && !a.target && !/^(mailto|tel):/i.test(a.getAttribute("href") || "")) {
       try { var u2 = new URL(a.href, location.href); leaves = u2.origin === location.origin && (u2.pathname !== location.pathname) ; } catch (x) {}
     }
-    if (leaves) { try { sessionStorage.setItem("guide_arrive", k); } catch (x) {} tip(k, "click"); }
-    else tip(k, "click");
+    var raw = k === "dyn" ? dynLine : "";
+    if (leaves) { try { sessionStorage.setItem("guide_arrive", raw ? "~" + raw : k); } catch (x) {} }
+    tip(k, "click", raw);
   }, true);
   try {
     var arr = sessionStorage.getItem("guide_arrive");
-    if (arr) { sessionStorage.removeItem("guide_arrive"); setTimeout(function () { tip(arr, "arrive"); }, 1900); }
+    if (arr) { sessionStorage.removeItem("guide_arrive"); setTimeout(function () { if (arr.charAt(0) === "~") tip("dyn", "arrive", arr.slice(1)); else tip(arr, "arrive"); }, 1900); }
   } catch (x) {}
 
   /* one self-started recommendation per visit: show where the language switch is */
