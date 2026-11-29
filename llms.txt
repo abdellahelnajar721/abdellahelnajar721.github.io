@@ -34,3 +34,11 @@
 - Arabic version: https://abdellahelnajar.dpdns.org/ar/
 - PROMETHEUS research: https://abdellahelnajar.dpdns.org/research/
 - Press kit: https://abdellahelnajar.dpdns.org/press-kit/
+
+## Additional pages
+- Skills (grouped by field, self-reported, no certifications claimed): https://abdellahelnajar.dpdns.org/skills/
+- Marketing and strategy capabilities: https://abdellahelnajar.dpdns.org/marketing/
+- PROMETHEUS research notes (private research direction, no published results): https://abdellahelnajar.dpdns.org/research/prometheus/
+- Sovereign AI and independent digital infrastructure (ongoing research interest, not a completed project): https://abdellahelnajar.dpdns.org/research/sovereign-ai/
+- Arabic versions: https://abdellahelnajar.dpdns.org/ar/skills/ , /ar/marketing/ , /ar/research/prometheus/ , /ar/research/sovereign-ai/
+- Articles: no articles published yet.
