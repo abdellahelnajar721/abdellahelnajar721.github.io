@@ -230,7 +230,7 @@
 
   var root = el("div", "sg"); root.setAttribute("dir", AR ? "rtl" : "ltr");
   var wrap = el("div", "sgc"); wrap.innerHTML = svg;
-  var hit = el("button", "sg-hit"); hit.type = "button"; hit.setAttribute("aria-expanded", "false"); hit.setAttribute("aria-controls", "sg-panel"); hit.setAttribute("aria-label", L.open);
+  var hit = el("button", "sg-hit"); hit.type = "button"; hit.setAttribute("aria-expanded", "false"); hit.setAttribute("aria-controls", "sg-panel"); hit.setAttribute("aria-label", L.name);
   wrap.appendChild(hit);
   var panel = el("div", "sg-panel"); panel.id = "sg-panel"; panel.hidden = true; panel.setAttribute("role", "dialog"); panel.setAttribute("aria-label", L.name);
   var head = el("div", "sg-head"); head.appendChild(el("span", "", L.name));
@@ -240,7 +240,7 @@
   var foot = el("div", "sg-foot"); var hb = el("button", "", L.hide); hb.type = "button"; foot.appendChild(hb);
   panel.appendChild(head); panel.appendChild(log); panel.appendChild(acts); panel.appendChild(foot);
   var bub = el("div", "sg-bub"); bub.hidden = true; bub.setAttribute("role", "status");
-  root.appendChild(wrap); root.appendChild(panel); root.appendChild(bub);
+  root.appendChild(wrap); root.appendChild(bub);
   d.body.appendChild(root);
 
   var $ = function (s) { return wrap.querySelector(s); };
@@ -334,10 +334,10 @@
   function showBub(txt, opts) {
     opts = opts || {}; bub.textContent = ""; clearTimeout(bubT);
     var t = el("button", "t", txt); t.type = "button";
-    t.addEventListener("click", function () { if (opts.onText) opts.onText(); else openPanel("bubble"); });
+    t.addEventListener("click", function () { hideBub(); });
     bub.appendChild(t);
     if (opts.ok) { var ok = el("button", "ok", opts.ok); ok.type = "button"; ok.addEventListener("click", opts.onOk); bub.appendChild(ok); }
-    else { var c = el("button", "c", "×"); c.type = "button"; c.setAttribute("aria-label", L.close); c.addEventListener("click", function () { hideBub(); S.set("guide_min", "1"); track("guide_nudge_dismiss", { key: opts.key || "x" }); }); bub.appendChild(c); }
+    else { var c = el("button", "c", "×"); c.type = "button"; c.setAttribute("aria-label", L.close); c.addEventListener("click", function () { hideBub(); S.set("guide_min", "1"); track("guide_nudge_dismiss", { key: opts.key || "x" }); }); bub.appendChild(c); var hh = el("button", "ok", L.hide); hh.type = "button"; hh.addEventListener("click", function () { S.set("guide_hidden", "1"); track("guide_hide", { lang: AR ? "ar" : "en" }); root.remove(); bub.remove(); }); bub.appendChild(hh); }
     bub.hidden = false; placeBub();
     if (opts.ms) bubT = setTimeout(function () { if (opts.onEnd) opts.onEnd(); else hideBub(); }, opts.ms);
   }
@@ -446,10 +446,8 @@
   }
 
   /* ---------- events ---------- */
-  hit.addEventListener("click", function () { if (isOpen()) closePanel(); else openPanel("character"); });
-  xb.addEventListener("click", closePanel);
-  hb.addEventListener("click", function () { S.set("guide_hidden", "1"); track("guide_hide", { lang: AR ? "ar" : "en" }); root.remove(); bub.remove(); });
-  d.addEventListener("keydown", function (e) {
+  hit.addEventListener("click", function () { if (pointing) return release(true); react("hop", 600); wave(); track("guide_poke", { lang: AR ? "ar" : "en" }); });
+      d.addEventListener("keydown", function (e) {
     if (e.key !== "Escape") return;
     if (pointing) release(true); else if (isOpen() && root.contains(d.activeElement)) closePanel();
   });
@@ -485,14 +483,25 @@
     if (Math.random() < 0.4) setTimeout(function () { if (!pointing && !isOpen()) wave(); }, 1800);
   }, 15000);
 
+  /* one self-started recommendation per visit: show where the language switch is */
+  function suggestLang() {
+    if (S.get("guide_min") === "1" || S.get("guide_langtip", 1) === "1") return;
+    setTimeout(function () {
+      if (pointing || S.get("guide_min") === "1") return;
+      var ll = langLink(); if (!ll || !ll.offsetParent) return;
+      S.set("guide_langtip", "1", 1); lastBub = Date.now();
+      track("guide_nudge_shown", { key: "lang" });
+      showAt(ll, PT.lang, { key: "lang", ms: 7000 });
+    }, 3200);
+  }
   /* ---------- start: walk in from the edge, wave, offer a tour ---------- */
   var h0 = homePos();
   place(AR ? -W : vw() + W * 0.4, h0[1], 0);
   setTimeout(function () {
     walkTo(h0[0], h0[1], function () {
-      if (resumeTour()) return;
+      S.set("guide_tour", "", 1);
       wave();
-      if (S.get("guide_seen") !== "1" && S.get("guide_min") !== "1") setTimeout(function () { if (!isOpen() && !pointing) nudge(L.nudgeHi, "hello"); }, 1200);
+      suggestLang();
     });
   }, 700);
 })();
