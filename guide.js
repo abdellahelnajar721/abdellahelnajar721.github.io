@@ -60,7 +60,7 @@
     ],
     stepName: { about: "الرئيسية", skills: "المهارات", marketing: "التسويق", research: "الأبحاث", articles: "المقالات", contact: "التواصل" },
     sec: {
-      projects: "المشاريع دي اتنفذت واتسلمت، ولسه بتتطور بنفسها 🚀",
+      projects: "قسم المشاريع، خد وقتك واتفرج براحتك 👀",
       explore: "ده قسم الاستكشاف. من هنا توصل لباقي الصفحات بسهولة.",
       contact: "وصلت للآخر! لو عجبك الموقع، ده مكان التواصل."
     },
@@ -93,7 +93,7 @@
     ],
     stepName: { about: "Home", skills: "Skills", marketing: "Marketing", research: "Research", articles: "Articles", contact: "Contact" },
     sec: {
-      projects: "These projects were built and delivered, and they keep evolving on their own 🚀",
+      projects: "The projects section. Take your time and look around 👀",
       explore: "This is the explore section. It links to the rest of the pages.",
       contact: "You made it to the end! If you liked the site, this is where to reach out."
     },
@@ -488,7 +488,7 @@
     home: "الرئيسية! رجعنا لأول الحكاية 🏠",
     about: "نبذة سريعة، تعارف على الماشي 👋",
     experience: "الخبرات، رحلة الشغل خطوة خطوة ✨",
-    projects: "المشاريع! اتنفذت واتسلمت ولسه بتتطور 🚀",
+    projects: "المشاريع! اتفرج براحتك 👀",
     contact: "التواصل، قول أهلاً وماتتكسفش 👋",
     skills: "المهارات، شنطة العدة كلها 🧰",
     marketing: "التسويق والاستراتيجية، فكرة وخطة وتنفيذ 📈",
@@ -519,7 +519,7 @@
     home: "Home! Back to where it all starts 🏠",
     about: "A quick intro, just a friendly hello 👋",
     experience: "Experience, the work journey step by step ✨",
-    projects: "Projects! Built, delivered and still evolving 🚀",
+    projects: "Projects! Have a look around 👀",
     contact: "Contact. Say hi, don't be shy 👋",
     skills: "Skills, the whole toolbox 🧰",
     marketing: "Marketing and strategy: idea, plan, action 📈",
