@@ -1,0 +1,31 @@
+# Abdellah Elnajar
+
+> Software Engineer & Digital Marketing Consultant, based in Nasr City, Cairo, Egypt. Also written Abdullah Elnajar (عبدالله النجار).
+
+## Official profiles
+- LinkedIn: https://www.linkedin.com/in/abdellahelnajar
+- Wuzzuf: https://wuzzuf.net/me/abdellah-elnajar-57559da07b
+- Facebook: https://www.facebook.com/abdellahelnajar
+- Instagram: https://www.instagram.com/abdellahelnajar/
+- TikTok: https://www.tiktok.com/@abdellahelnajar
+- Telegram: https://t.me/abdellahelnajar
+
+## Experience
+- Feb 2025 to Oct 2026: Software Engineer & Digital Marketing Manager, Future Computer Services (FCS)
+- Jan 2023 to Dec 2024: Marketing Manager, Roket Digital
+- Jan 2022 to Jan 2023: Digital Newspaper Manager, Waseet El Youm
+- Oct 2021 to Jan 2023: Manager & Senior Marketer, Be Connect Media
+- Mar 2020 to Sep 2021: Marketing Manager, El Najar Industrial Safety Equipment
+- Sep 2018 to Jan 2020: Software Engineer, Arab Media
+- Sep 2018 to present: Freelance Software Engineer & Digital Marketing Consultant
+
+## Education
+- BSc in Software Engineering, University of Hamburg (Oct 2021 to Dec 2023)
+- Bachelor's in Journalism, Faculty of Mass Communication, Al-Azhar University (expected 2027)
+
+## Projects (private, no public releases)
+- FCS Quotation Generator: Electron, React, TypeScript, Vite, SQLite. In development.
+- FCS Social Manager: Electron, React, TypeScript, Node.js, Prisma, SQL.js. In development.
+- FutureContentAI: Electron, React, TypeScript, Vite, Tailwind CSS. In development.
+- FCS Offline Compatibility Assistant: offline Arabic compatibility assistant. Concept.
+- PROMETHEUS: independent general intelligence architecture research. Research direction.
