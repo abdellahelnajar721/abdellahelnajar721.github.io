@@ -234,3 +234,7 @@ h3{font-family:var(--serif);font-size:25px;font-weight:600;color:var(--head)}
 .cards>.card:last-child:nth-child(odd){grid-column:1/-1}
 [data-theme=light] .block::after{opacity:.025}
 @media(max-width:640px){.block::after,.block:nth-of-type(even)::after,.block:nth-of-type(3n)::after{width:300px;height:375px;margin:-188px 0 0 -150px;opacity:.03}.cards>.card:last-child:nth-child(odd){grid-column:auto}}
+
+.pitch{margin:0 0 18px;max-width:34em;color:var(--text);font-size:17px;line-height:1.65;opacity:.92}
+.timeline .win{margin-top:8px;color:var(--text);opacity:.95}
+@media(max-width:640px){.pitch{font-size:16px}}
