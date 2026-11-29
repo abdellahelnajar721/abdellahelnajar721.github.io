@@ -1,3 +1,22 @@
+/* Mobile language button: shows a visible EN / عربي switch in the top bar on phones. */
+(function () {
+  var d = document;
+  function add() {
+    var src = d.querySelector(".nav nav a.lang"), host = d.querySelector(".nav-in"), mode = d.getElementById("mode");
+    if (!src || !host || d.querySelector("a.lang-m")) return;
+    var ar = (d.documentElement.getAttribute("lang") || "").toLowerCase().indexOf("ar") === 0;
+    var a = d.createElement("a");
+    a.className = "lang-m"; a.href = src.getAttribute("href"); a.setAttribute("hreflang", ar ? "en" : "ar");
+    a.lang = ar ? "en" : "ar"; a.textContent = ar ? "EN" : "عربي";
+    a.setAttribute("aria-label", ar ? "Switch to English" : "التبديل إلى العربية");
+    a.addEventListener("click", function () { try { if (window.umami) umami.track("lang_button_mobile", { to: ar ? "en" : "ar" }); } catch (e) {} });
+    host.insertBefore(a, mode || null);
+    var s = d.createElement("style");
+    s.textContent = ".lang-m{display:none}@media (max-width:640px){.lang-m{display:inline-flex;align-items:center;justify-content:center;flex:none;height:40px;min-width:48px;padding:0 12px;margin-inline-end:0;border-radius:20px;border:1px solid rgba(var(--ar),.45);color:var(--a);background:transparent;font:600 14px/1 var(--serif,inherit);text-decoration:none}.lang-m:hover,.lang-m:focus-visible{background:rgba(var(--ar),.12)}.nav nav a.lang{display:none}.nav-in{gap:8px}}";
+    d.head.appendChild(s);
+  }
+  if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", add); else add();
+})();
 /* Site guide v2: a free-roaming cartoon host built from the site logo. Scripted, no network, no keys, no cookies. */
 (function () {
   "use strict";
@@ -171,7 +190,7 @@
     if (!node) return;
     node.classList.add("sg-lit"); setTimeout(function () { node.classList.remove("sg-lit"); }, 3500);
   }
-  function langLink() { return d.querySelector("a.lang"); }
+  function langLink() { var m = d.querySelector("a.lang-m"); return (m && m.offsetParent) ? m : d.querySelector("a.lang"); }
   function onHome() { return P === "/" || P === "/ar/" || P === "/index.html" || P === "/ar/index.html"; }
   function vw() { return de.clientWidth || window.innerWidth; }
   function vh() { return window.innerHeight; }
