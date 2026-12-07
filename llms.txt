@@ -93,15 +93,15 @@
 
 
 ## More
-- Arabic version: https://abdellahelnajar.dpdns.org/ar/
-- PROMETHEUS research: https://abdellahelnajar.dpdns.org/research/
-- Press kit: https://abdellahelnajar.dpdns.org/press-kit/
-- All my accounts online (full list of profiles): https://abdellahelnajar.dpdns.org/accounts/ , Arabic: https://abdellahelnajar.dpdns.org/ar/accounts/
+- Arabic version: https://abdellahelnajar.com/ar/
+- PROMETHEUS research: https://abdellahelnajar.com/research/
+- Press kit: https://abdellahelnajar.com/press-kit/
+- All my accounts online (full list of profiles): https://abdellahelnajar.com/accounts/ , Arabic: https://abdellahelnajar.com/ar/accounts/
 
 ## Additional pages
-- Skills (grouped by field, self-reported, no certifications claimed): https://abdellahelnajar.dpdns.org/skills/
-- Marketing and strategy capabilities: https://abdellahelnajar.dpdns.org/marketing/
-- PROMETHEUS research notes (private research direction, no published results): https://abdellahelnajar.dpdns.org/research/prometheus/
-- Sovereign AI and independent digital infrastructure (ongoing research interest, not a completed project): https://abdellahelnajar.dpdns.org/research/sovereign-ai/
-- Arabic versions: https://abdellahelnajar.dpdns.org/ar/skills/ , /ar/marketing/ , /ar/research/prometheus/ , /ar/research/sovereign-ai/
+- Skills (grouped by field, self-reported, no certifications claimed): https://abdellahelnajar.com/skills/
+- Marketing and strategy capabilities: https://abdellahelnajar.com/marketing/
+- PROMETHEUS research notes (private research direction, no published results): https://abdellahelnajar.com/research/prometheus/
+- Sovereign AI and independent digital infrastructure (ongoing research interest, not a completed project): https://abdellahelnajar.com/research/sovereign-ai/
+- Arabic versions: https://abdellahelnajar.com/ar/skills/ , /ar/marketing/ , /ar/research/prometheus/ , /ar/research/sovereign-ai/
 - Articles: no articles published yet.
