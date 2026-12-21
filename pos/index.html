@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NJR POS: offline cashier and accounting for Windows | Abdellah Elnajar</title>
-<meta name="description" content="NJR POS is an offline cashier and accounting system for Windows by Abdellah Elnajar: invoices printed on 80mm thermal, A5, A4 or a custom size, stock that moves with every invoice and alerts when an item runs low, discount codes limited by date and time, customers, reports, backup and automatic updates. The database stays on your own machine with no server involved, and the license is an annual subscription.">
+<meta name="description" content="NJR POS is an offline cashier and accounting system for Windows: invoices on an 80mm thermal printer, A5, A4 or a custom size, stock with a minimum level for every item, discount codes limited by date and time, customers and their history, reports, backup and automatic updates. The database stays on your own PC and the license is annual. Set up for shops, restaurants, cafés, salons and companies of any size.">
 <link rel="canonical" href="https://abdellahelnajar.com/pos/">
 <link rel="alternate" hreflang="en" href="https://abdellahelnajar.com/pos/">
 <link rel="alternate" hreflang="ar" href="https://abdellahelnajar.com/ar/pos/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="NJR POS: offline cashier and accounting for Windows | Abdellah Elnajar">
-<meta property="og:description" content="Offline cashier and accounting for Windows: invoices on thermal, A5, A4 or custom paper, stock that moves with every invoice, discount codes with a date and time, customers, reports, backup and automatic updates. Local database, no server, and the license is an annual subscription.">
+<meta property="og:description" content="Offline cashier and accounting for Windows: invoices on thermal, A5, A4 or custom paper, stock with a minimum level per item, discount codes with a date and time, customers, reports, backup and automatic updates. The database is on your own PC and the license is annual.">
 <meta property="og:url" content="https://abdellahelnajar.com/pos/">
 <meta property="og:image" content="https://abdellahelnajar.com/1-og-v2.png">
 <meta property="og:image:width" content="1200">
@@ -21,9 +21,16 @@
 <link rel="shortcut icon" href="/favicon.ico">
 <meta name="theme-color" content="#0a0c0e">
 <link rel="stylesheet" href="/style.css?v=3">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"NJR POS","applicationCategory":"BusinessApplication","operatingSystem":"Windows 10, Windows 11","description":"Offline cashier and accounting system for Windows: invoices printed on 80mm thermal, A5, A4 or a custom size, stock deducted with every invoice and low-stock alerts, discount codes limited by date and time, customers, reports, backup and automatic updates. Local database, no server, and the license is an annual subscription.","url":"https://abdellahelnajar.com/pos/","author":{"@type":"Person","name":"Abdellah Elnajar","url":"https://abdellahelnajar.com/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"NJR POS","applicationCategory":"BusinessApplication","operatingSystem":"Windows 10, Windows 11","description":"Offline cashier and accounting system for Windows: invoices printed on 80mm thermal, A5, A4 or a custom size, stock deducted with every invoice and a minimum level per item, discount codes limited by date and time, customers and their history, reports, backup and automatic updates. The database is on your own PC and the license is annual.","url":"https://abdellahelnajar.com/pos/","author":{"@type":"Person","name":"Abdellah Elnajar","url":"https://abdellahelnajar.com/"},"featureList":["Invoices printed on 80mm thermal, A5, A4 or a custom paper size","Stock deducted with every invoice and a minimum level per item","Discount codes limited by start and end date and time","Customers with their invoices and history","Sales and stock reports by period","Database backup whenever you want","Automatic updates from the program own feed","Customisable screens, invoice layout, logo and reports"],"softwareVersion":"1.8.81"}</script>
 <script>(function(){var d=document.documentElement,q=new URLSearchParams(location.search),t=q.get("theme")||localStorage.getItem("theme")||"dark";d.setAttribute("data-theme",t);d.setAttribute("data-accent",q.get("accent")||localStorage.getItem("accent")||"hybrid")})();</script><script data-goatcounter="https://abdellahelnajar.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script><script defer src="https://cloud.umami.is/script.js" data-website-id="59d37eb3-31a3-43be-8ea2-358484fa0931"></script><script defer src="/guide.js?v=1"></script><!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "bf44189365f946de92dc011336178376"}'></script><!-- End Cloudflare Web Analytics -->
-</head>
+<style>
+.pos-table{width:100%;border-collapse:collapse;margin-top:18px;font-size:15px}
+.pos-table th,.pos-table td{padding:12px 14px;border-bottom:1px solid var(--line,#242b32);text-align:start;vertical-align:top}
+.pos-table th{font-weight:600;color:var(--head,#f4f0e8);font-size:14px}
+.pos-table td:first-child{color:var(--muted,#8a949e)}
+.pos-table tr:last-child td{border-bottom:0}
+@media(max-width:620px){.pos-table{font-size:13px}.pos-table th,.pos-table td{padding:9px 8px}}
+</style></head>
 <body>
 <header class="nav">
   <div class="wrap nav-in">
@@ -35,65 +42,88 @@
 <main class="wrap page">
   <p class="eyebrow">Product</p>
   <h1>NJR POS</h1>
-  <p class="lead">The cashier and accounting system that runs the shop from one Windows PC, offline, with every invoice, item and customer on your own machine.</p>
+  <p class="lead">A cashier and accounting system that runs on the shop's own PC: every invoice, item and customer on your machine, and the counter keeps selling when the internet doesn't.</p>
   <p class="stack">Windows desktop app &middot; Works offline &middot; Local database</p>
-  <span class="status">Version <bdi>1.8.81</bdi></span>
-  <p class="actions" style="margin-top:22px"><a class="btn primary" href="#download">Download for Windows</a><a class="btn" href="https://wa.me/201288794146">Ask a question on WhatsApp</a></p>
+  <span class="status">Version <bdi>1.8.81</bdi> &middot; Windows 10/11 &middot; Annual license</span>
+  <p class="actions" style="margin-top:22px"><a class="btn primary" href="https://wa.me/201288794146">Request a trial</a><a class="btn" href="https://t.me/abdellahelnajar">Talk to me</a></p>
 
   <section class="block">
-    <h2>A shop's day, on one screen</h2>
-    <p>A shop's day is invoices, stock, customers and money. Most systems run on someone else's server and want a working connection before they will let you sell. NJR POS does the same work on the PC in front of you: it opens, it prints, it keeps the books, and it keeps working when the internet doesn't.</p>
-    <p>Every invoice, every item and every customer is saved in a database file on your computer. There is no server to rent and no account that can be suspended: it runs on the shop's own PC and keeps working when the internet is down. The data and the backup are the shop's own.</p>
+    <h2>What a system on someone else's server costs you</h2>
+    <div class="cards">
+      <article class="card"><h3>The usual arrangement</h3><p>A monthly subscription that never ends. A till that stops taking money when the line drops. Your invoices and your customers sitting on a server you do not own. And every change to the invoice or the report becomes a request to someone else's support desk.</p></article>
+      <article class="card"><h3>What NJR POS does instead</h3><p>The program is installed on the PC at your counter and keeps its database on that machine. It sells, prints and reports with the internet off. The license is annual, the data is yours, and the invoice, the screens and the reports are set up to match how your business actually works.</p></article>
+    </div>
   </section>
 
   <section class="block">
     <h2>What it does</h2>
-        <div class="cards">
+    <div class="cards">
       <article class="card"><h3>Invoices that print the way you need</h3><p>Build the invoice at the counter, add the items and quantities, then print it on an 80&nbsp;mm thermal receipt printer, on A5, on A4, or on a custom paper size you set yourself. The same invoice serves the customer at the counter and the copy that goes to the office. Prices, quantities and totals are worked out while the invoice is being built, so nothing is added up by hand after the shop closes.</p></article>
-      <article class="card"><h3>Stock that keeps itself</h3><p>Every invoice takes the sold quantities out of stock automatically, so the count inside the program is the count on the shelf. When an item runs low or reaches zero, the program tells you, and only then, so the alert keeps its meaning. You do not need a second notebook to record what left the shop today.</p></article>
+      <article class="card"><h3>Stock that keeps itself</h3><p>Every invoice takes the sold quantities out of stock automatically, so the count inside the program is the count on the shelf. Each item carries its own minimum level, and the program tells you when an item reaches it, and only then, so the alert keeps its meaning. You do not need a second notebook to record what left the shop today.</p></article>
       <article class="card"><h3>Discount codes with a clock</h3><p>Create a discount code with the exact date and time it starts and the exact date and time it ends. Outside that window the code does not work at the counter, so an offer that finished last week cannot be used again by mistake. Each code keeps its own dates, which makes a short campaign easy to run and easy to close on time.</p></article>
       <article class="card"><h3>Customers and their history</h3><p>Keep each customer's name, phone number and details, with their invoices attached to the file. When the same customer comes back, the history is already open in front of you, so you see what was bought last time and what was paid. Nothing is written on paper that can be lost between one visit and the next.</p></article>
-      <article class="card"><h3>Reports</h3><p>Sales and stock reports over the period you choose, so the month closes with numbers instead of a shoebox of receipts. You see what sold, what is still sitting in stock, and what the shop took over that period. The figures come from the same invoices the counter printed, not from a second count.</p></article>
+      <article class="card"><h3>Reports</h3><p>Sales and stock reports over the period you choose, so the month closes with numbers instead of a shoebox of receipts. You see what sold, what is still sitting in stock, and what the business took over that period. The figures come from the same invoices the counter printed, not from a second count.</p></article>
       <article class="card"><h3>Backup and automatic updates</h3><p>Take a backup of the database whenever you want, and keep the copy wherever you prefer. When a new version of the program is released, it updates itself from its own feed, so a fix reaches the counter without anyone reinstalling anything. Your data stays where it is through the update.</p></article>
     </div>
   </section>
 
   <section class="block">
+    <h2>The details that matter at the counter</h2>
+    <div class="dl">
+      <div><dt>Paper and printers</dt><dd>An 80&nbsp;mm thermal receipt printer, A5, A4, or a custom size. The program prints to whichever you already have.</dd></div>
+      <div><dt>Stock and minimum levels</dt><dd>Quantities leave stock with every invoice, and each item has a minimum level that decides when you hear about it.</dd></div>
+      <div><dt>Discount codes</dt><dd>Each code carries a start date and time and an end date and time, and stops working outside that window.</dd></div>
+      <div><dt>Customers</dt><dd>Name, phone number and details, with the invoices that belong to that customer kept with the file.</dd></div>
+      <div><dt>Reports</dt><dd>Sales and stock over a period you choose, taken from the invoices the counter printed.</dd></div>
+      <div><dt>Backup</dt><dd>A copy of the database whenever you want it, kept wherever you decide to keep it.</dd></div>
+      <div><dt>Updates</dt><dd>The program updates itself from its own feed when a new version is released.</dd></div>
+      <div><dt>Your name on it</dt><dd>The business name, the logo, the invoice layout, the sales screen and the reports are set up for your business, not left at a default.</dd></div>
+    </div>
+  </section>
+
+  <section class="block">
     <h2>Who it fits</h2>
-    <p>NJR POS is not built for one kind of trade. It works for any business that sells: goods, services, or both on the same counter, whether that is a single branch or a shop that keeps its own books.</p>
-    <p>What changes from one business to the next is the setup, not the program. The sales screen, the invoice layout, the item and stock structure, the reports, and the shop's own name and logo are all configured to fit the way that business actually works, so the counter follows the shop instead of the shop bending around the software.</p>
+    <p>NJR POS is not built for one kind of trade. It fits a large company with several counters, a small shop with one, a restaurant or a café, a salon, a workshop, a clinic, or any business that sells goods, services, or both on the same ticket.</p>
+    <p>What changes from one business to the next is the setup, not the program. The sales screen, the invoice layout, the item and stock structure, the reports, and the business's own name and logo are all configured to fit the way that business actually works, so the counter follows the business instead of the business bending around the software.</p>
   </section>
 
   <section class="block">
-    <h2>What you need</h2>
-    <ul>
-      <li>Windows 10 or Windows 11, 64-bit.</li>
-      <li>A PC at the counter. No server, no network setup.</li>
-      <li>An 80&nbsp;mm thermal receipt printer, and an A5 or A4 printer if you print invoices on paper. Both are optional; the program prints to whichever you have.</li>
-      <li>No internet connection to sell. A connection is only needed to receive program updates.</li>
-    </ul>
-  </section>
-
-  <section class="block">
-    <h2>Install in three steps</h2>
+    <h2>How it gets installed</h2>
     <ol>
-      <li>Download the setup file and run it. If Windows shows a publisher warning, click <b>More info</b> then <b>Run anyway</b>.</li>
-      <li>Open the program, add your items with their prices and stock, and add the printers you use.</li>
-      <li>Sell the first invoice. Stock moves on its own from there.</li>
+      <li>You message me on WhatsApp, Telegram or email and tell me what the business sells and how the counter works.</li>
+      <li>We agree the setup: items, prices, stock, the printers you have, and the invoice you want.</li>
+      <li>Installation happens online, in a remote session. The program goes onto your PC, is set up with you, and is activated on that machine.</li>
+      <li>Printers, the logo and the first invoices are checked in the same session, and you take your first backup before the counter goes live.</li>
     </ol>
-    <p class="note">Installing a newer setup file over the old one keeps your data and your settings.</p>
+    <p class="note">Nothing needs a visit and nothing needs a server of your own.</p>
   </section>
 
   <section class="block">
-    <h2>License and trial</h2>
-    <p>NJR POS runs free for 7 days from the first time you open it, with everything unlocked.</p>
-    <p>When the 7 days are over the program does not lock you out: it still opens, and you can still look through your data. What stops is writing. Sales, invoices, edits and stock changes are switched off, and a bar across the top of every screen says the trial has ended and the copy needs to be activated.</p>
-    <p>Activation is offline, with a serial tied to the machine. The activation screen shows the machine number: send it to me, and I send the code back. The license is an annual subscription, and it runs offline on that machine with no server involved.</p>
+    <h2>NJR POS and a monthly subscription system</h2>
+    <table class="pos-table">
+      <thead><tr><th></th><th>NJR POS</th><th>A monthly subscription system</th></tr></thead>
+      <tbody>
+        <tr><td>Where the data lives</td><td>On your own PC, in a database file you keep</td><td>On the provider's server</td></tr>
+        <tr><td>When the internet drops</td><td>The counter keeps selling and printing</td><td>The till usually stops</td></tr>
+        <tr><td>How you pay</td><td>An annual license</td><td>A monthly fee, for as long as you use it</td></tr>
+        <tr><td>Setup</td><td>Configured to your business: screens, invoice, logo, reports</td><td>What the provider offers</td></tr>
+        <tr><td>Who owns the records</td><td>You do</td><td>The provider holds them</td></tr>
+        <tr><td>Installation</td><td>Online, in a remote session, set up with you</td><td>An account on a website</td></tr>
+      </tbody>
+    </table>
   </section>
 
   <section class="block">
-    <h2>Support</h2>
-    <p>Support comes from me directly, on <a href="https://wa.me/201288794146">WhatsApp</a>, <a href="https://t.me/abdellahelnajar">Telegram</a> or <a href="mailto:contact@abdellahelnajar.com">contact@abdellahelnajar.com</a>. Installation is done online, over a remote session: the program is installed on the customer's PC and set up with them, with no visit needed. Printer settings, moving an existing shop's data onto the program, and the first invoices are handled in that same remote session.</p>
+    <h2>Questions</h2>
+    <div class="dl">
+      <div><dt>Does it need the internet?</dt><dd>Not to sell. The program and the database are on your PC, so invoices, printing, stock and reports work with the connection off. A connection is only needed to receive updates.</dd></div>
+      <div><dt>How does the license work?</dt><dd>The license is an annual subscription. Activation happens offline with a serial tied to the machine: the activation screen shows the machine number, you send it to me, and I send the code back.</dd></div>
+      <div><dt>What happens after the 7 days?</dt><dd>The first 7 days run with everything unlocked. After that the program still opens and you can look through your data, but sales, invoices, edits and stock changes are switched off until the copy is activated.</dd></div>
+      <div><dt>What if I change the PC?</dt><dd>The serial belongs to the machine it was issued for. Message me before you change the machine and we sort the new one out.</dd></div>
+      <div><dt>Where do the backups go?</dt><dd>Wherever you decide. You take the copy from inside the program and keep it on the machine, on a drive, or anywhere else you trust.</dd></div>
+      <div><dt>Can it be customised?</dt><dd>Yes. The business name, the logo, the invoice layout, the sales screen, the item and stock structure and the reports are configured for your business.</dd></div>
+      <div><dt>Who supports it?</dt><dd>I do, directly, on WhatsApp, Telegram or email, and installation and setup are done with you online in a remote session.</dd></div>
+    </div>
   </section>
 
   <section class="block" id="download">
@@ -103,7 +133,13 @@
     <p class="note">If Windows warns that the publisher is unknown, click <b>More info</b> then <b>Run anyway</b>. The program then updates itself to the newest version the first time it opens.</p>
   </section>
 
-  <p class="actions" style="margin-top:28px"><a class="btn primary" href="#download">Download for Windows</a><a class="btn" href="/#start">Start a project</a><a class="btn" href="/case-studies/">All case studies</a></p>
+  <section class="block">
+    <h2>Talk to me</h2>
+    <p>Tell me what the business sells and how the counter works today, and I will tell you how NJR POS would be set up for it.</p>
+    <p class="actions"><a class="btn primary" href="https://wa.me/201288794146">Request a trial</a><a class="btn" href="https://t.me/abdellahelnajar">Telegram</a><a class="btn" href="mailto:contact@abdellahelnajar.com">contact@abdellahelnajar.com</a></p>
+  </section>
+
+  <p class="actions" style="margin-top:28px"><a class="btn primary" href="#download">Download NJR POS</a><a class="btn" href="/#start">Start a project</a><a class="btn" href="/case-studies/">All case studies</a></p>
 
 </main>
 <footer class="foot">
